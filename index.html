@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aroma Wave by Capital – Premier Cafe, Gandhidham</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --brown: #3e1c00;
+    --caramel: #c47a2b;
+    --cream: #f9f3ea;
+    --dark: #1a0d00;
+    --text: #3b2a1a;
+    --light: #fff8f0;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', sans-serif; background: var(--light); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(30,10,0,0.95); backdrop-filter: blur(8px);
+    padding: 0 5%; display: flex; align-items: center; justify-content: space-between;
+    height: 68px; box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--caramel); font-weight: 900; letter-spacing: 1px; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: #e8d5b0; text-decoration: none; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; transition: color .3s; }
+  .nav-links a:hover { color: var(--caramel); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 26px; height: 2px; background: var(--caramel); display: block; transition: .3s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .mobile-menu { display: none; position: fixed; top: 68px; left: 0; width: 100%; background: rgba(20,6,0,0.98); padding: 2rem; z-index: 999; flex-direction: column; gap: 1.5rem; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: #e8d5b0; text-decoration: none; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* HERO */
+  .hero {
+    height: 100vh; position: relative; display: flex; align-items: center; justify-content: center;
+    background: var(--dark);
+    text-align: center; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://lh3.googleusercontent.com/gps-cs-s/APNQkAFYBWjbPXWR7NRNGKnKj8420pR9MNFy5ufXPPvCKWCHbHNA2kULCqFQBN399-fuMM8On4i4mopg3t9rviuTRKlB6eqfMiu0XMw_gEDGBHLqkkeaVnTHka5_-5NKxIQSmNqAxAytmlJ42t4=w1920-h1080-k-no');
+    background-size: cover; background-position: center;
+    filter: brightness(0.45);
+  }
+  .hero-content { position: relative; z-index: 2; padding: 0 1rem; max-width: 800px; }
+  .hero-tag { font-size: 0.85rem; letter-spacing: 4px; text-transform: uppercase; color: var(--caramel); margin-bottom: 1rem; opacity: 0; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 1.5rem; opacity: 0; }
+  .hero-title span { color: var(--caramel); }
+  .hero-sub { font-size: 1.1rem; color: #e0cdb0; margin-bottom: 2.5rem; font-weight: 300; opacity: 0; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; opacity: 0; }
+  .btn-primary { background: var(--caramel); color: #fff; padding: .85rem 2rem; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: .95rem; letter-spacing: 1px; transition: background .3s, transform .2s; }
+  .btn-primary:hover { background: #a8621e; transform: translateY(-2px); }
+  .btn-outline { border: 2px solid var(--caramel); color: var(--caramel); padding: .85rem 2rem; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: .95rem; letter-spacing: 1px; transition: .3s; }
+  .btn-outline:hover { background: var(--caramel); color: #fff; transform: translateY(-2px); }
+
+  /* SECTIONS */
+  section { padding: 90px 5%; }
+  .section-label { font-size: .8rem; letter-spacing: 4px; text-transform: uppercase; color: var(--caramel); margin-bottom: .5rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--brown); margin-bottom: 1rem; }
+  .fade-in { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ABOUT */
+  .about { background: var(--cream); }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1100px; margin: auto; }
+  .about-img { border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(62,28,0,.2); }
+  .about-img img { width: 100%; height: 420px; object-fit: cover; display: block; }
+  .about-text p { color: #6b4a2a; line-height: 1.9; font-size: 1.05rem; margin-bottom: 1rem; }
+  .about-badge { display: inline-flex; align-items: center; gap: .5rem; background: var(--brown); color: var(--caramel); padding: .5rem 1.2rem; border-radius: 40px; font-size: .9rem; font-weight: 600; margin-top: .5rem; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1100px; margin: 3rem auto 0; }
+  .service-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 30px rgba(62,28,0,.1); transition: transform .3s, box-shadow .3s; }
+  .service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(62,28,0,.18); }
+  .service-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+  .service-card-body { padding: 1.5rem; }
+  .service-icon { font-size: 2rem; margin-bottom: .7rem; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--brown); margin-bottom: .5rem; }
+  .service-card p { color: #7a5535; font-size: .95rem; line-height: 1.7; }
+  .services-intro { max-width: 560px; }
+
+  /* REVIEWS */
+  .reviews { background: var(--dark); }
+  .reviews .section-title { color: #f5e8d0; }
+  .reviews .section-label { color: var(--caramel); }
+  .stars { color: var(--caramel); font-size: 1.1rem; margin-bottom: .5rem; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1100px; margin: 3rem auto 0; }
+  .review-card { background: rgba(255,255,255,.06); border: 1px solid rgba(196,122,43,.2); border-radius: 14px; padding: 2rem; }
+  .review-card p { color: #d9c4a0; line-height: 1.8; font-style: italic; margin-bottom: 1rem; }
+  .reviewer { display: flex; align-items: center; gap: .7rem; }
+  .reviewer-avatar { width: 42px; height: 42px; background: var(--caramel); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 700; color: #fff; font-size: 1.1rem; }
+  .reviewer-name { color: #f5e8d0; font-weight: 600; font-size: .95rem; }
+  .overall-rating { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+  .rating-num { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900; color: var(--caramel); line-height: 1; }
+  .rating-info .stars { font-size: 1.5rem; }
+  .rating-info small { color: #a08060; font-size: .9rem; }
+
+  /* HOURS & CONTACT */
+  .info-section { background: var(--cream); }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 1100px; margin: 3rem auto 0; align-items: start; }
+  .hours-table { width: 100%; border-collapse: collapse; }
+  .hours-table tr { border-bottom: 1px solid #ddc9a8; }
+  .hours-table td { padding: .7rem .5rem; color: #5a3a1a; font-size: .95rem; }
+  .hours-table td:first-child { font-weight: 600; color: var(--brown); }
+  .contact-block { margin-bottom: 1.5rem; }
+  .contact-block h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--brown); margin-bottom: .4rem; }
+  .contact-block a, .contact-block p { color: #6b4a2a; font-size: .95rem; text-decoration: none; line-height: 1.7; }
+  .contact-block a:hover { color: var(--caramel); }
+  .map-wrap { border-radius: 14px; overflow: hidden; box-shadow: 0 10px 40px rgba(62,28,0,.15); height: 320px; }
+  .map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: #a08060; text-align: center; padding: 2.5rem 5%; font-size: .9rem; line-height: 1.8; }
+  footer strong { color: var(--caramel); font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+
+  /* FLOATING CALL */
+  .call-btn {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 9999;
+    background: var(--caramel); color: #fff; padding: .9rem 1.4rem;
+    border-radius: 50px; text-decoration: none; font-weight: 700; font-size: .9rem;
+    box-shadow: 0 8px 30px rgba(196,122,43,.5); display: flex; align-items: center; gap: .5rem;
+    transition: background .3s, transform .2s;
+  }
+  .call-btn:hover { background: #a8621e; transform: translateY(-3px); }
+  .call-btn svg { width: 18px; height: 18px; fill: #fff; }
+
+  /* RESPONSIVE */
+  @media(max-width: 900px) {
+    .about-inner, .info-grid { grid-template-columns: 1fr; }
+    .services-grid, .reviews-grid { grid-template-columns: 1fr 1fr; }
+    .about-img img { height: 320px; }
+  }
+  @media(max-width: 600px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .services-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    section { padding: 70px 5%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Aroma Wave</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#info">Visit Us</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#services" onclick="closeMobile()">Menu</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#info" onclick="closeMobile()">Visit Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-tag" id="heroTag">Gandhidham's Premier Café</p>
+    <h1 class="hero-title" id="heroTitle">Where Every Sip Tells a <span>Story</span></h1>
+    <p class="hero-sub" id="heroSub">Exceptional coffee, warm ambience &amp; unforgettable flavours awaits you at Aroma Wave by Capital.</p>
+    <div class="hero-btns" id="heroBtns">
+      <a href="#info" class="btn-primary">Find Us</a>
+      <a href="tel:+919998899360" class="btn-outline">Call Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img fade-in">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFkr3BLKRkXsxq4J8sc4wRtvVgShF5c6eNMEo1ffV7pF2sOSqFzP6cxmPOBUj8Oly-dDxws4d0hibTfZlKWDoD7gKd7PtFcIVPCC3fPPy6pzkrAtz1qYIBbi0iQ_Ei0SqUJoby1n2iaNtEm=w1920-h1080-k-no" alt="Aroma Wave Interior" onerror="this.style.display='none'">
+    </div>
+    <div class="about-text fade-in">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">A Premier Café Experience</h2>
+      <p>Aroma Wave by Capital is more than a café — it's a destination. Nestled in the heart of Adipur, Gandhidham, we've crafted a space where great coffee meets breathtaking interiors and heartfelt hospitality.</p>
+      <p>From artisanal brews to carefully curated bites, every detail is designed to delight your senses. Open daily from 11 AM to 1 AM — come as you are, stay as long as you like.</p>
+      <div class="overall-rating">
+        <div class="rating-num">4.5</div>
+        <div class="rating-info">
+          <div class="stars">★★★★½</div>
+          <div style="color:#8a6040;font-size:.9rem;">Based on 101 reviews</div>
+        </div>
+      </div>
+      <div class="about-badge" style="margin-top:1.5rem;">✦ Open 11 AM – 1 AM, Every Day</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background:var(--light);">
+  <div style="max-width:1100px;margin:auto;">
+    <div class="services-intro fade-in">
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-title">Crafted With Passion</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAE0t_Gs69Xtiz0hdwmNqDL5UYT4Vvf8r8V8Fot4bfonp6WNLkprTagWS6hbGTc7LhTZ_BL29R60Pqyj1IaiAUswZ8UaOi9yaBMJ3RRKhnhRYlxBqkIew3N7nmxWHXmpTIY6DH6vSJ0JkAA=w1920-h1080-k-no" alt="Coffee" onerror="this.style.display='none'">
+        <div class="service-card-body">
+          <div class="service-icon">☕</div>
+          <h3>Artisan Coffee</h3>
+          <p>Expertly brewed espressos, cold brews and seasonal specials crafted by our passionate baristas.</p>
+        </div>
+      </div>
+      <div class="service-card fade-in">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAE16ZFYnsFMfQSexRPlAAMjZSlk6r_FNkdQWCMDRAHMQPwXelN-Zjuv1LMDTP81WXp7GKoByN9V_R2AgUupY1a4woLEgwc7FbJnEN1rJqDn2XzB5fRCJqxGZg2s2HCSuyriItjc3E31bjmb=w1920-h1080-k-no" alt="Food" onerror="this.style.display='none'">
+        <div class="service-card-body">
+          <div class="service-icon">🍽️</div>
+          <h3>Curated Food Menu</h3>
+          <p>From light bites to hearty meals, our kitchen offers something for every craving and occasion.</p>
+        </div>
+      </div>
+      <div class="service-card fade-in">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGmgVIKOmmNtgTwOlQ9f0BQkcQtoHDBUEZyr85EOVlLHoUqEViIpZTp8AO7i8QtzgUgEygG1X9HSsZ-lZzsx0MUBZjFu3sJGzEsRAjJ7GO6052NQU8BWlk0rwnvEtZ92_BxzeLEf0c98Z7m=w1920-h1080-k-no" alt="Ambience" onerror="this.style.display='none'">
+        <div class="service-card-body">
+          <div class="service-icon">✨</div>
+          <h3>Stunning Ambience</h3>
+          <p>Thoughtfully designed interiors that create the perfect atmosphere — whether work, dates or relaxation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div style="max-width:1100px;margin:auto;">
+    <div class="fade-in">
+      <p class="section-label">Guest Reviews</p>
+      <h2 class="section-title" style="color:#f5e8d0;">What Our Guests Say</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"Amazing ambience and good coffee"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">N</div>
+          <div class="reviewer-name">Nikhil Chandnani</div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"Best service and atmosphere — best interior..."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">N</div>
+          <div class="reviewer-name">Nitesh Bhut</div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"Best service and food also"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">Z</div>
+          <div class="reviewer-name">Zala Rajubha</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & CONTACT -->
+<section class="info-section" id="info">
+  <div style="max-width:1100px;margin:auto;">
+    <div class="fade-in">
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title">Hours &amp; Location</h2>
+    </div>
+    <div class="info-grid">
+      <div class="fade-in">
+        <h3 style="font-family:'Playfair Display',serif;color:var(--brown);margin-bottom:1.2rem;font-size:1.4rem;">Opening Hours</h3>
+        <table class="hours-table">
+          <tr><td>Monday</td><td>11:00 AM – 1:00 AM</td></tr>
+          <tr><td>Tuesday</td><td>11:00 AM – 1:00 AM</td></tr>
+          <tr><td>Wednesday</td><td>11:00 AM – 1:00 AM</td></tr>
+          <tr><td>Thursday</td><td>11:00 AM – 1:00 AM</td></tr>
+          <tr><td>Friday</td><td>11:00 AM – 1:00 AM</td></tr>
+          <tr><td>Saturday</td><td>11:00 AM – 1:00 AM</td></tr>
+          <tr><td>Sunday</td><td>11:00 AM – 1:00 AM</td></tr>
+        </table>
+        <div style="margin-top:2rem;">
+          <div class="contact-block">
+            <h4>📍 Address</h4>
+            <p>Plot no 12, Rabindranath Tagore Rd, near carzspa,<br>Ward 3B, Adipur, Gandhidham, Gujarat 370205, India</p>
+          </div>
+          <div class="contact-block">
+            <h4>📞 Phone</h4>
+            <a href="tel:+919998899360">+91 99988 99360</a>
+          </div>
+          <div class="contact-block">
+            <h4>🗺️ Directions</h4>
+            <a href="https://www.google.com/maps/search/?api=1&query=Aroma%20Wave%20by%20capital&query_place_id=ChIJgUBqKAC5UDkRhz3780QEGl0" target="_blank" rel="noopener">Open in Google Maps →</a>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Ib8kRGLkYuKMCMrHR2c4zHMZgXzBo&q=23.0678525,70.0942207&zoom=16"
+            allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Aroma Wave Location Map">
+          </iframe>
+        </div>
+        <p style="margin-top:.8rem;font-size:.85rem;color:#8a6040;text-align:center;">
+          <a href="https://www.google.com/maps/search/?api=1&query=Aroma%20Wave%20by%20capital&query_place_id=ChIJgUBqKAC5UDkRhz3780QEGl0" target="_blank" rel="noopener" style="color:var(--caramel);">View larger map</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Aroma Wave by Capital</strong><br>
+  Plot no 12, Rabindranath Tagore Rd, Adipur, Gandhidham, Gujarat 370205<br>
+  <a href="tel:+919998899360" style="color:var(--caramel);">+91 99988 99360</a><br><br>
+  <span style="font-size:.8rem;">© 2024 Aroma Wave by Capital. All rights reserved.</span>
+</footer>
+
+<!-- FLOATING CALL -->
+<a href="tel:+919998899360" class="call-btn" title="Call Now">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.56.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.56 1 1 0 01-.25 1.02l-2.2 2.21z"/></svg>
+  Call Now
+</a>
+
+<script>
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+
+  // GSAP Hero
+  gsap.registerPlugin(ScrollTrigger);
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  tl.to('#heroTag',   { opacity: 1, y: 0, duration: .8, delay: .3 })
+    .to('#heroTitle', { opacity: 1, y: 0, duration: 1 }, '-=.4')
+    .to('#heroSub',   { opacity: 1, y: 0, duration: .8 }, '-=.5')
+    .to('#heroBtns',  { opacity: 1, y: 0, duration: .8 }, '-=.5');
+
+  gsap.set(['#heroTag','#heroTitle','#heroSub','#heroBtns'], { y: 40 });
+
+  // IntersectionObserver fade-in
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // Fix embed map fallback
+  const iframe = document.querySelector('.map-wrap iframe');
+  iframe.onerror = function() {
+    this.parentElement.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;background:#e8d5b0;border-radius:14px;"><a href="https://www.google.com/maps/search/?api=1&query=Aroma%20Wave%20by%20capital&query_place_id=ChIJgUBqKAC5UDkRhz3780QEGl0" target="_blank" style="color:var(--brown);font-family:Playfair Display,serif;font-size:1.2rem;text-decoration:none;">📍 View on Google Maps</a></div>';
+  };
+  // Replace with OSM embed as fallback approach
+  iframe.src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671!2d70.0942207!3d23.0678525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3950b900286a4081%3A0x5d1a0444f33d3d87!2sAroma%20Wave%20by%20capital!5e0!3m2!1sen!2sin!4v1700000000000";
+</script>
+</body>
+</html>
